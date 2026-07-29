@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taraxacum officinale - Ficha Científica & Casos Clínicos</title>
+    <!-- Google Fonts: Inter para la interfaz e Playfair Display para títulos académicos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Navegación Principal -->
+        <header class="app-header">
+            <div class="header-container">
+                <div class="brand">
+                    <span class="brand-icon">🌿</span>
+                    <div class="brand-text">
+                        <h1>Taraxacum officinale</h1>
+                        <p>Evidencia Científica & Casos Clínicos de Fitoterapia</p>
+                    </div>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="tab-btn active" data-tab="tab-botanica">
+                        <span class="tab-icon">🌱</span> Ficha Botánica
+                    </button>
+                    <button class="tab-btn" data-tab="tab-simulador">
+                        <span class="tab-icon">🩺</span> Casos Clínicos
+                    </button>
+                    <button class="tab-btn" data-tab="tab-reporte">
+                        <span class="tab-icon">📄</span> Reporte Escrito
+                    </button>
+                </nav>
+                <button class="print-trigger-btn" id="headerPrintBtn">
+                    <span>🖨️ Generar PDF</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content content-container">
+
+            <!-- PESTAÑA 1: FICHA BOTÁNICA E INVESTIGACIÓN -->
+            <section id="tab-botanica" class="tab-content active">
+                <div class="grid-two-cols">
+                    <!-- Columna Izquierda: Imagen Real de la Planta con Hotspots -->
+                    <div class="card panel-botanico">
+                        <div class="panel-header">
+                            <h2>Anatomía Botánica Interactiva</h2>
+                            <!-- Botón de Audio de Instrucción -->
+                            <button class="audio-instruction-btn" id="btnInstructionAudio" title="Escuchar instrucciones de voz">
+                                <span class="audio-icon">🔊</span> Escuchar Guía
+                            </button>
+                        </div>
+                        <p class="panel-instructions">Selecciona los puntos interactivos sobre la flor, hojas o raíz de la planta para descubrir los estudios científicos relacionados, extractos evaluados y resultados.</p>
+                        
+                        <!-- Contenedor con Imagen Real PNG y Hotspots -->
+                        <div class="plant-image-container">
+                            <img src="dandelion.png" alt="Diente de León (Taraxacum officinale)" class="dandelion-image">
+                            
+                            <!-- Hotspot Flor -->
+                            <button class="hotspot hotspot-flower" data-part="flor" aria-label="Flor de diente de león">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-label">Flor</span>
+                            </button>
+                            
+                            <!-- Hotspot Hojas -->
+                            <button class="hotspot hotspot-leaves" data-part="hoja" aria-label="Hojas de diente de león">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-label">Hojas</span>
+                            </button>
+                            
+                            <!-- Hotspot Raíz -->
+                            <button class="hotspot hotspot-root" data-part="raiz" aria-label="Raíz de diente de león">
+                                <span class="hotspot-pulse"></span>
+                                <span class="hotspot-label">Raíz</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Detalle Científico de la Parte Seleccionada -->
+                    <div class="card panel-detalle-cientifico" id="detalle-cientifico-card">
+                        <div class="placeholder-detail">
+                            <span class="huge-icon">🌼</span>
+                            <h3>Estudios Científicos por Parte</h3>
+                            <p>Haz clic en cualquiera de los círculos interactivos en la imagen del Diente de León (Flor, Hojas o Raíz) para explorar los artículos publicados, extractos ensayados y el rigor científico de cada uno.</p>
+                        </div>
+                        
+                        <div class="actual-detail hidden">
+                            <div class="detail-header">
+                                <h3 id="detail-part-name">Parte Seleccionada</h3>
+                                <span class="badge" id="detail-part-badge">Extracto</span>
+                            </div>
+                            <div class="studies-list" id="detail-studies-container">
+                                <!-- Inyectado con JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN: EVILENCIÓMETRO (NIVEL DE EVIDENCIA) -->
+                <div class="card ev-meter-section">
+                    <div class="panel-header">
+                        <h2>El "Evidenciómetro" Clínico</h2>
+                        <span class="badge badge-amber">Evaluación Científica</span>
+                    </div>
+                    <p class="section-desc">Clasificación crítica del rigor de los estudios científicos incluidos. En la fitoterapia profesional es vital saber qué tan avanzada está la investigación antes de prescribir.</p>
+                    
+                    <div class="meter-grid">
+                        <!-- Nivel 1: In Vitro -->
+                        <div class="meter-card warning-level">
+                            <div class="meter-head">
+                                <span class="level-num">Nivel 1</span>
+                                <span class="level-title">In Vitro (Placa de Petri)</span>
+                                <span class="level-status">Investigación Preliminar</span>
+                            </div>
+                            <div class="meter-body">
+                                <strong>Estudios evaluados:</strong>
+                                <ul>
+                                    <li>Actividad antibacterial vs. <em>A. baumannii</em> <span class="badge-result red">Nula</span></li>
+                                    <li>Acción en células tumorales MCF-7/AZ y LNCaP <span class="badge-result yellow">Inhibición</span></li>
+                                </ul>
+                                <p class="note">⚠️ Las reacciones celulares en tubos de ensayo o placas de Petri no se traducen directamente en el organismo humano. Es el paso inicial pero no demuestra eficacia terapéutica clínica.</p>
+                            </div>
+                        </div>
+
+                        <!-- Nivel 2: In Vivo -->
+                        <div class="meter-card caution-level">
+                            <div class="meter-head">
+                                <span class="level-num">Nivel 2</span>
+                                <span class="level-title">In Vivo (Modelos Animales)</span>
+                                <span class="level-status">Investigación Preclínica</span>
+                            </div>
+                            <div class="meter-body">
+                                <strong>Estudios evaluados:</strong>
+                                <ul>
+                                    <li>Protección del daño hepático agudo en ratas (\(CCl_4\)) <span class="badge-result green">Positivo</span></li>
+                                </ul>
+                                <p class="note">🐹 Evalúa la metabolización en mamíferos vivos complejos. Aunque los resultados son sumamente prometedores, las dosis, absorción y respuestas biológicas pueden diferir en el ser humano.</p>
+                            </div>
+                        </div>
+
+                        <!-- Nivel 3: Ensayos Clínicos -->
+                        <div class="meter-card safe-level border-dashed">
+                            <div class="meter-head">
+                                <span class="level-num">Nivel 3</span>
+                                <span class="level-title">Ensayos Clínicos (Humanos)</span>
+                                <span class="level-status">Evidencia Sólida / Recomendable</span>
+                            </div>
+                            <div class="meter-body">
+                                <strong>Estudios evaluados:</strong>
+                                <div class="empty-state-meter">
+                                    <span class="icon">🚫</span>
+                                    <p><strong>Ninguno de los estudios analizados</strong> corresponde a ensayos clínicos aleatorizados en humanos.</p>
+                                </div>
+                                <p class="note">💡 Para recomendar fitoterapéuticamente la planta en patologías oncológicas o infecciosas como terapia primaria, se requiere la realización y aprobación previa de ensayos en humanos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- PESTAÑA 2: CASOS CLÍNICOS -->
+            <section id="tab-simulador" class="tab-content">
+                <div class="grid-simulador">
+                    <!-- Lista de Pacientes / Casos -->
+                    <div class="card sidebar-pacientes">
+                        <h3>Consultorio de Casos</h3>
+                        <p class="sidebar-info">Selecciona un paciente para auditar el caso clínico y la recomendación dada por Ingrid Quan:</p>
+                        
+                        <div class="paciente-item active" data-case="carlos">
+                            <div class="paciente-avatar">👨‍💼</div>
+                            <div class="paciente-meta">
+                                <h4>Carlos (52 años)</h4>
+                                <p>Soporte digestivo/hepático</p>
+                            </div>
+                            <span class="status-indicator-dot dot-green"></span>
+                        </div>
+
+                        <div class="paciente-item" data-case="sofia">
+                            <div class="paciente-avatar">👩‍💼</div>
+                            <div class="paciente-meta">
+                                <h4>Sofía (28 años)</h4>
+                                <p>Infección urinaria aguda</p>
+                            </div>
+                            <span class="status-indicator-dot dot-green"></span>
+                        </div>
+
+                        <div class="paciente-item" data-case="elena">
+                            <div class="paciente-avatar">👵</div>
+                            <div class="paciente-meta">
+                                <h4>Elena (45 años)</h4>
+                                <p>Cáncer de mama inicial</p>
+                            </div>
+                            <span class="status-indicator-dot dot-green"></span>
+                        </div>
+                    </div>
+
+                    <!-- Panel del Caso Clínico: Caso, Video y Justificación -->
+                    <div class="card panel-consulta">
+                        <!-- Cabecera de Caso Activo -->
+                        <div class="consulta-header">
+                            <div class="consulta-paciente-profile">
+                                <span class="profile-avatar" id="active-patient-avatar">👨‍💼</span>
+                                <div>
+                                    <h3 id="active-patient-name">Carlos (52 años)</h3>
+                                    <span class="profile-badge" id="active-patient-condition">Consulta: Soporte digestivo/hepático</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo del Simulador de Casos (Diálogo del Paciente y Video del Avatar) -->
+                        <div class="caso-detalles-grid">
+                            <!-- Columna Izquierda: Consulta del Paciente y Respuesta de Ingrid -->
+                            <div class="caso-paciente-box">
+                                <h4>💬 Consulta del Paciente</h4>
+                                <div class="dialog-bubble" id="patient-query-text">
+                                    Cargando consulta...
+                                </div>
+
+                                <h4 style="margin-top: 15px;">🗣️ Respuesta de Ingrid</h4>
+                                <div class="dialog-bubble" id="avatar-transcription-text" style="border-top-left-radius: 0; font-style: italic;">
+                                    Cargando respuesta...
+                                </div>
+                            </div>
+
+                            <!-- Columna Derecha: Video del Caso Clínico -->
+                            <div class="caso-video-box">
+                                <h4>🎬 Video del Caso Clínico</h4>
+                                <div class="video-mock-container">
+                                    <!-- Reproductor nativo de video sin imagen póster externa (muestra primer fotograma nativo) -->
+                                    <video id="actual-case-video" controls preload="auto"></video>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel de Justificación Científica (Debajo) -->
+                        <div class="respuestas-explicaciones-grid" style="grid-template-columns: 1fr; margin-top: 20px;">
+                            <!-- Soporte y Justificación de Evidencia -->
+                            <div class="justificacion-cientifica-card">
+                                <h4>🧪 Justificación Científica y Dosificación:</h4>
+                                <div class="justificacion-body" id="scientific-justification-body">
+                                    Cargando justificación...
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- PESTAÑA 3: REPORTE ACADÉMICO -->
+            <section id="tab-reporte" class="tab-content">
+                <div class="card reporte-container" id="reporte-academico-documento">
+                    
+                    <!-- Encabezado de Entrega Escolar -->
+                    <div class="academic-header">
+                        <div class="academic-institution">DIPLOMADO EN MEDICINA NATURAL</div>
+                        <div class="academic-subject">MÓDULO: FITOTERAPIA</div>
+                        <div class="academic-title">Análisis de Evidencia Científica: Taraxacum officinale (Diente de León)</div>
+                        <hr class="academic-divider">
+                        <div class="academic-meta">
+                            <div><strong>Estudiante:</strong> Ingrid Quan</div>
+                            <div><strong>Fecha:</strong> 21 de Julio, 2026</div>
+                            <div><strong>Docente:</strong> Dra. Ximena Rios</div>
+                        </div>
+                    </div>
+
+                    <!-- Contenido Escrito (Puntos 1-9) -->
+                    <div class="academic-body">
+                        
+                        <!-- 1) TÍTULOS Y ENLACES -->
+                        <div class="academic-section">
+                            <h3>1) Títulos y Enlaces de los Estudios Científicos</h3>
+                            <ol>
+                                <li>
+                                    <strong>Estudio Hepático:</strong> 
+                                    <em>Efectos hepatoprotector y antioxidante de Taraxacum officinale en el daño hepático agudo inducido por tetracloruro de carbono en la rata.</em>
+                                    <br>
+                                    <strong>Enlace:</strong> <a href="https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S1870-01952013000400007" target="_blank">https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S1870-01952013000400007</a>
+                                </li>
+                                <li>
+                                    <strong>Estudio Antibacteriano:</strong> 
+                                    <em>Acción antibacteriana in vitro del Taraxacum officinale frente al Acinetobacter baumannii*.</em>
+                                    <br>
+                                    <strong>Enlace:</strong> <a href="http://www.scielo.org.bo/pdf/vrs/v7n20/a13-487-496.pdf" target="_blank">http://www.scielo.org.bo/pdf/vrs/v7n20/a13-487-496.pdf</a>
+                                </li>
+                                <li>
+                                    <strong>Estudio Oncológico:</strong> 
+                                    <em>Evaluation of aqueous extracts of Taraxacum officinale on growth and invasion of breast and prostate cancer cells.</em>
+                                    <br>
+                                    <strong>Enlace:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/18425335/" target="_blank">https://pubmed.ncbi.nlm.nih.gov/18425335/</a>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <!-- 2) PLANTA ESTUDIADA -->
+                        <div class="academic-section">
+                            <h3>2) Planta Estudiada</h3>
+                            <p>En los tres estudios científicos descritos, la planta evaluada es el <strong>Taraxacum officinale</strong>, conocida popularmente como **diente de león**, una especie vegetal de la familia Asteraceae.</p>
+                        </div>
+
+                        <!-- 3) PARTE UTILIZADA -->
+                        <div class="academic-section">
+                            <h3>3) Parte Utilizada en cada Estudio</h3>
+                            <ul>
+                                <li><strong>Estudio hepático:</strong> Se utilizó el extracto acuoso de la planta; la investigación se enfoca en la parte tradicionalmente usada, vinculada a su fracción aérea (hojas).</li>
+                                <li><strong>Estudio antibacteriano:</strong> Se evaluaron extractos de las **hojas**, de la **raíz** y de una **mezcla de hoja y raíz**.</li>
+                                <li><strong>Estudio oncológico:</strong> Se prepararon extractos acuosos a partir de **hojas maduras**, de las **flores** y de las **raíces**.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 4) EFECTO TERAPÉUTICO INVESTIGADO -->
+                        <div class="academic-section">
+                            <h3>4) Efecto Terapéutico Investigado</h3>
+                            <ul>
+                                <li><strong>En Hígado:</strong> Capacidad <strong>hepatoprotectora</strong> y **antioxidante** ante el daño hepático agudo inducido con tetracloruro de carbono en ratas de laboratorio.</li>
+                                <li><strong>En Bacterias:</strong> Efecto <strong>antibacteriano directo</strong> <em>in vitro</em> frente al patógeno intrahospitalario multirresistente <em>Acinetobacter baumannii</em>.</li>
+                                <li><strong>En Cáncer:</strong> Actividad <strong>anticancerígena o antitumoral</strong>, analizando específicamente la inhibición del crecimiento celular y el bloqueo de la invasión metastásica de células de cáncer de mama y próstata.</li>
+                            </ul>
+                        </div>
+
+                        <!-- 5) RESULTADOS MENCIONADOS -->
+                        <div class="academic-section">
+                            <h3>5) Resultados Mencionados</h3>
+                            <ul>
+                                <li>
+                                    <strong>Hepatoprotector:</strong> El extracto acuoso demostró disminuir con eficacia los marcadores séricos de daño hepático, reducir la peroxidación lipídica tisular y restablecer niveles de enzimas antioxidantes endógenas. Los autores determinan que presenta actividad hepatoprotectora y antioxidante en los modelos animales ensayados.
+                                </li>
+                                <li>
+                                    <strong>Antibacteriano:</strong> Los extractos de hoja, raíz y la mezcla combinada **no registraron halos de inhibición** microbiológica ni actividad antibacteriana significativa contra <em>Acinetobacter baumannii</em> bajo las condiciones del estudio.
+                                </li>
+                                <li>
+                                    <strong>Anticáncer:</strong> Se observaron resultados específicos según la parte de la planta:
+                                    <ul>
+                                        <li>El extracto de **hoja madura** redujo el crecimiento de células MCF-7/AZ (cáncer de mama).</li>
+                                        <li>El extracto de **raíz** detuvo y bloqueó la invasión celular de las células MCF-7/AZ de cáncer de mama.</li>
+                                        <li>El extracto de **hoja** inhibió la invasión celular de las células de cáncer de próstata (LNCaP).</li>
+                                        <li>Los estudios reportaron alteraciones significativas en los factores FAK, src y metaloproteinasas MMP-2 y MMP-9, proteínas involucradas en la motilidad celular.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- 6) RIESGOS, EFECTOS SECUNDARIOS O CONTRAINDICACIONES -->
+                        <div class="academic-section">
+                            <h3>6) Risks, Efectos Secundarios o Contraindicaciones</h3>
+                            <p>En el texto de las tres publicaciones **no se señalan efectos adversos directos**, ya que corresponden a estudios experimentales preclínicos (animales de laboratorio o cultivos de laboratorio) y no a ensayos clínicos con humanos:</p>
+                            <ul>
+                                <li>El estudio de hígado es un modelo animal y no establece parámetros de seguridad clínica en personas.</li>
+                                <li>El estudio antibacteriano es puramente <em>in vitro</em>, por lo que no es representativo para valorar toxicidad humana sistémica.</li>
+                                <li>El estudio de cáncer evalúa cultivos biológicos celulares de laboratorio, de manera que no demuestra la seguridad terapéutica ni los posibles efectos secundarios en pacientes oncológicos reales.</li>
+                            </ul>
+                            <p class="highlight-text"><strong>Advertencia en Fitoterapia General:</strong> Tradicionalmente, se recomienda precaución por reacciones alérgicas en personas sensibles a las asteráceas, así como eludir su uso en casos de obstrucción de conductos biliares o interacciones con diuréticos y anticoagulantes debido a la potenciación de sus efectos naturales.</p>
+                        </div>
+
+                        <!-- 7) MI OPINIÓN CRÍTICA -->
+                        <div class="academic-section">
+                            <h3>7) Opinión Personal sobre el Taraxacum officinale</h3>
+                            <p>Mi opinión profesional es que el diente de león tiene un **interés farmacológico real**, respaldado principalmente por su potente actividad hepatoprotectora in vivo y la actividad preclínica oncológica.</p>
+                            <p>No obstante, la evidencia científica recopilada hasta ahora es **insuficiente para aseverar que cura patologías graves en personas**, al tratarse de resultados limitados a animales y laboratorio. El estudio antibacteriano negativo frente a <em>A. baumannii</em> es vital, ya que demuestra la necesidad de rigor científico para evitar posicionar a las plantas medicinales como remedios mágicos sin evaluar sus aplicaciones específicas.</p>
+                        </div>
+
+                        <!-- 8) RECOMENDACIÓN FITOTERAPÉUTICA -->
+                        <div class="academic-section">
+                            <h3>8) Criterios de Recomendación en Fitoterapia</h3>
+                            <p>Como fitoterapeuta, recomendaría el uso de esta especie vegetal **bajo límites precisos e informando con total claridad a los pacientes**:</p>
+                            <ul>
+                                <li>
+                                    <strong>Cuándo se recomienda:</strong> Como coadyuvante o tratamiento de soporte en malestares hepatobiliares menores (por ejemplo dispepsia, digestión lenta), apoyo digestivo tradicional y por su riqueza en antioxidantes.
+                                </li>
+                                <li>
+                                    <strong>Cuándo NO se recomienda:</strong>
+                                    <ul>
+                                        <li>**Nunca** en reemplazo de agentes antibióticos en infecciones bacterianas agudas de riesgo nosocomial.</li>
+                                        <li>**Nunca** como terapia curativa o reemplazo de la quimioterapia/radioterapia en patologías oncológicas. Sugerirlo de esta manera iría en contra de la ética profesional y la salud del paciente.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- 9) CONCLUSIÓN -->
+                        <div class="academic-section">
+                            <h3>9) Conclusión Final</h3>
+                            <p>En conclusión, el *Taraxacum officinale* exhibe un comportamiento prometedor pero heterogéneo según el área clínica evaluada. Ofrece resultados favorables en el soporte hepático y en mecanismos oncológicos in vitro, mientras que resulta ineficaz frente al patógeno bacteriano. La postura científica óptima del terapeuta debe ser presentar al diente de león como un coadyuvante fitoterapéutico de interés, aclarando que se requieren ensayos clínicos en humanos para confirmar de forma rigurosa la eficacia de estas aplicaciones en pacientes.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Botón inferior para impresión -->
+                <div class="report-actions-bottom">
+                    <button class="btn btn-primary" id="bottomPrintBtn">🖨️ Generar PDF del Reporte</button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer Académico -->
+        <footer class="app-footer">
+            <div class="content-container">
+                <p>Hecho por Ingrid Q.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cargar Script Principal -->
+    <script src="app.js"></script>
+</body>
+</html>
